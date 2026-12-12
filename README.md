@@ -44,3 +44,10 @@ Keep `.nojekyll` in the repository. The `sw.js` file pre-caches the tutorial and
 ### Known beta limitation
 
 This tutorial uses a consistent sample scenario, not custom case studies for every kind of household. Later testing can identify which additional examples are worth adding.
+
+
+## Autopilot Lab (sandbox branch)
+
+Open More → Autopilot Lab, or open `autopilot.html` directly. Approve rules and simulate a deposit. The lab prioritizes bills and essentials, then the tax target and a fraction of the remainder for savings. It limits all simulated allocations by both the deposit and available checking balance above the approved floor, and reports unfunded targets. Editing rules pauses processing until approved again. The session-only lab does not write to the budget ledger or make network requests to banks. The allocation function passed 216 invariant cases; browser walkthrough and live integration are not yet tested.
+
+Production prerequisites: separate authenticated backend; approved bank-data and transfer providers with verified pricing and consent requirements; server-only credentials; verified posted income and current available balances; signed webhook verification and reconciliation; durable unique event and transfer identifiers with retry-safe processing; user-approved destination accounts, rules and transfer limits; revocation and pause controls; review of security, privacy, banking and regulatory obligations; sandbox and failure-mode tests; production approval. Do not deploy real transfers from the static browser or store bank tokens in browser storage. Core manual budgeting remains independent; no billing system is implemented.
